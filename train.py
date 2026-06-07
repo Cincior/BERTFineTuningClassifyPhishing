@@ -16,7 +16,7 @@ def build_trainer(model, train_ds, val_ds):
         learning_rate=LEARNING_RATE,
         weight_decay=WEIGHT_DECAY,
         logging_steps=10,
-        save_total_limit=1,
+        save_total_limit=2,
         eval_strategy="epoch",
         save_strategy="epoch",
         load_best_model_at_end=True,
@@ -68,6 +68,11 @@ def evaluate_on_test(trainer, test_ds):
 def run_training(model, tokenizer, df_train, df_val, df_test):
     from model_utils import tokenize_dataset, save_model
 
+    trainable_params = [n for n, p in model.named_parameters() if p.requires_grad]
+    print("\n[TRENING] Trenowalane parametry:")
+    for n in trainable_params:
+        print(f"  ✓ {n}")
+
     train_ds = tokenize_dataset(df_train, tokenizer)
     val_ds = tokenize_dataset(df_val, tokenizer)
     test_ds = tokenize_dataset(df_test, tokenizer)
@@ -76,5 +81,5 @@ def run_training(model, tokenizer, df_train, df_val, df_test):
     trainer.train()
 
     evaluate_on_test(trainer, test_ds)
-    plot_all_metrics(metrics_callback)
     save_model(model, tokenizer)
+    plot_all_metrics(metrics_callback)

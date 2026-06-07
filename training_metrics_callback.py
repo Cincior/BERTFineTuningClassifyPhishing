@@ -66,4 +66,4 @@ def plot_all_metrics(metrics_callback):
 
     plt.tight_layout()
     plt.savefig("detailed_metrics.png", dpi=150)
-    plt.show()
+    plt.close()
