@@ -69,7 +69,10 @@ def explain_attention(text, model, tokenizer):
     probs = F.softmax(outputs.logits, dim=1).cpu().numpy()
     probs = np.mean(probs, axis=0)
 
+    # Wyciągnięcie macierzy attention z ostatniej warstwy modelu (wymiary: [batch, heads, seq_len, seq_len])
     attentions = outputs.attentions[-1]
+    # cls_attn: Średnia waga uwagi dla tokena [CLS] (indeks 0) uśredniona po wszystkich głowicach i paczkach.
+    # Reprezentuje globalną ważność poszczególnych tokenów w kontekście całej sekwencji.
     cls_attn = attentions[:, :, 0, :].mean(dim=(0, 1)).cpu().numpy()
 
     tokens = tokenizer.convert_ids_to_tokens(inputs["input_ids"][0])
